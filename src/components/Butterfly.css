@@ -1,0 +1,53 @@
+/* ===== Borboleta ===== */
+.bf{overflow:visible;cursor:pointer;transition:filter .4s,transform .3s;
+  filter:drop-shadow(0 0 8px rgba(90,140,255,.75)) drop-shadow(0 0 22px rgba(60,100,255,.45))}
+.bf *{transform-box:fill-box}
+.bf .wings{transform-box:view-box;transform-origin:50% 50%}
+.bf .aura{opacity:.55}
+.bf .float{animation:bf-float 5s ease-in-out infinite}
+.bf .main{animation:bf-flap 3.4s ease-in-out infinite}
+.bf .aura{animation:bf-flap 3.4s ease-in-out .12s infinite}
+.bf .star{transform-origin:center;animation:bf-twinkle 2.6s ease-in-out infinite}
+.bf .spark{opacity:0}
+
+/* reações */
+.bf[data-mood=listening]{transform:rotate(-5deg) scale(1.05);filter:drop-shadow(0 0 12px rgba(120,170,255,.95)) drop-shadow(0 0 30px rgba(70,110,255,.6))}
+.bf[data-mood=listening] .wings{animation-name:bf-flap-wide;animation-duration:2.2s}
+.bf[data-mood=thinking] .wings{animation-duration:.5s}
+.bf[data-mood=thinking] .float{animation-duration:1.2s}
+.bf[data-mood=thinking] .star{animation-duration:.6s}
+.bf[data-mood=happy] .wings{animation-duration:.4s}
+.bf[data-mood=happy] .float{animation:bf-hop 1s ease-in-out infinite}
+.bf[data-mood=happy] .star{animation-duration:.5s}
+.bf[data-mood=happy] .spark{animation:bf-spark 1.4s ease-out both}
+.bf[data-mood=sad]{opacity:.85;filter:drop-shadow(0 0 5px rgba(90,140,255,.4))}
+.bf[data-mood=sad] .wings{animation-name:bf-flap-sad;animation-duration:4s}
+.bf[data-mood=sad] .float{animation-duration:8s}
+.bf:hover{transform:scale(1.08)}
+.bf:hover .wings{animation-duration:.8s}
+
+@keyframes bf-flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.55)}}
+@keyframes bf-flap-wide{0%,100%{transform:scaleX(1.06)}50%{transform:scaleX(.85)}}
+@keyframes bf-flap-sad{0%,100%{transform:scaleX(.6)}50%{transform:scaleX(.5)}}
+@keyframes bf-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bf-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes bf-twinkle{0%,100%{opacity:.7;transform:scale(.85)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes bf-spark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+@media (prefers-reduced-motion:reduce){.bf *{animation:none!important}}
+
+/* ===== Chat em tema noturno ===== */
+.chat{background:#060d1f}
+.chat .chat-head{background:linear-gradient(135deg,#0b1a3a,#050a18);padding:8px 22px;border-bottom:1px solid rgba(110,160,255,.15)}
+.chat .chat-body{background:radial-gradient(ellipse at 50% 25%,#12295c 0%,#060d1f 70%)}
+.chat .welcome,.chat .welcome h2{color:#e6f0ff}.chat .welcome p{color:#8fa9cf}
+.chat .welcome .bf{margin:0 auto 8px;display:block}
+.chat .bubble.bot{background:rgba(255,255,255,.07);border:1px solid rgba(120,170,255,.25);color:#dfeaff;backdrop-filter:blur(6px)}
+.chat .bubble.user{background:linear-gradient(135deg,#3d86d6,#2b4fc4);box-shadow:0 4px 16px rgba(50,90,220,.35)}
+.chat .typing i{background:#7fb0ff}
+.chat .chip{background:rgba(255,255,255,.05);border-color:rgba(120,170,255,.6);color:#a9ccff}
+.chat .chip:hover{background:#3d86d6;color:#fff;border-color:#3d86d6}
+.chat .chat-input{background:#0a1226;border-top:1px solid rgba(110,160,255,.15)}
+.chat .chat-input input{background:rgba(255,255,255,.07);border-color:rgba(120,170,255,.25);color:#fff}
+.chat .chat-input input::placeholder{color:#7f95b8}
+.chat .chat-input input:focus{border-color:#6ea8ff;box-shadow:0 0 0 3px rgba(110,168,255,.2)}
+.chat .send{background:linear-gradient(135deg,#4a96e8,#2b4fc4)}
