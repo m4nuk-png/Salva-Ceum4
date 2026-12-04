@@ -1,5 +1,9 @@
+/// <reference types="next" />
+/// <reference types="next/image-types/global" />
+
 import type { Metadata } from "next";
 import Link from "next/link";
+// @ts-ignore -- Next.js provides CSS import typings through its generated environment types
 import "./globals.css";
 
 export const metadata: Metadata = {

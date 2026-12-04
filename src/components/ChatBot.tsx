@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { api, getToken } from "@/lib/api";
+import { api, getToken } from "../lib/api";
+
 
 type Msg = { role: "user" | "bot"; text: string };
 

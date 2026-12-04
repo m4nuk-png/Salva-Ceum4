@@ -1,6 +1,6 @@
 "use client";
 import { useId, useState } from "react";
-import "./Butterfly.css";
+import "./Butterfly";
 
 export type Mood = "idle" | "listening" | "thinking" | "happy" | "sad";
 

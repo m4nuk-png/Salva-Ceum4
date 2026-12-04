@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { api, setToken } from "@/lib/api";
+import { api, setToken } from "../../lib/api";
 
 export default function Login() {
   const router = useRouter();
@@ -17,7 +17,7 @@ export default function Login() {
       if (mode === "register") await api("/auth/register", { method: "POST", body: JSON.stringify({ name: form.nome, email: form.email, password: form.senha }) });
       const data = await api<{ token: string }>("/auth/login", { method: "POST", body: JSON.stringify({ email: form.email, password: form.senha }) });
       setToken(data.token);
-      router.push("/chat");
+      router.push("/painel");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Erro inesperado.");
     } finally { setLoading(false); }
