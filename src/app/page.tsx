@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import Butterfly from "@/components/Butterfly";
-import { avisos, ocorrenciasIniciais, requerimentosIniciais, slug } from "@/lib/mock";
 
 const filtros = ["Todos", "Institucional", "Curso", "Turma"];
 
