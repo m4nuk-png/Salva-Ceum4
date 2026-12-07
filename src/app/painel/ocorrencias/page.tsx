@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
+import { Plus } from "lucide-react";
 import Modal from "@/components/Modal";
-import { Ocorrencia, ocorrenciasIniciais, slug, tiposOcorrencia } from "@/lib/mock";
+import { Ocorrencia, ocorrenciasIniciais, tiposOcorrencia } from "@/lib/mock";
+import { badgeClass } from "@/lib/ui";
 
 const filtros = ["Todas", "Em aberto", "Resolvidas"];
 
@@ -11,50 +13,122 @@ export default function Ocorrencias() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ tipo: tiposOcorrencia[0], local: "", desc: "" });
 
-  const filtradas = lista.filter((o) => f === "Todas" || (f === "Em aberto" ? o.status === "Em aberto" : o.status === "Resolvida"));
+  const filtradas = lista.filter(
+    (o) =>
+      f === "Todas" ||
+      (f === "Em aberto" ? o.status === "Em aberto" : o.status === "Resolvida")
+  );
 
   function criar(e: React.FormEvent) {
     e.preventDefault();
-    setLista([{ id: Date.now(), tipo: form.tipo, local: form.local || "Não informado", data: new Date().toLocaleDateString("pt-BR"), status: "Em aberto" }, ...lista]);
-    setOpen(false); setForm({ tipo: tiposOcorrencia[0], local: "", desc: "" });
+    setLista([
+      {
+        id: Date.now(),
+        tipo: form.tipo,
+        local: form.local || "Não informado",
+        data: new Date().toLocaleDateString("pt-BR"),
+        status: "Em aberto",
+      },
+      ...lista,
+    ]);
+    setOpen(false);
+    setForm({ tipo: tiposOcorrencia[0], local: "", desc: "" });
   }
 
+  const fieldClass =
+    "rounded-xl border border-white/12 bg-white/5 px-3.5 py-2.5 text-soft placeholder:text-ash/70 outline-none transition-colors focus:border-azure/70";
+
   return (
-    <div className="page">
-      <header className="page-head row">
-        <div><h1>Ocorrências</h1><p>Registre e consulte problemas e solicitações.</p></div>
-        <button className="btn" onClick={() => setOpen(true)}>+ Registrar ocorrência</button>
+    <div className="mx-auto max-w-4xl">
+      <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span className="eyebrow text-azure">Registros</span>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight">Ocorrências</h1>
+          <p className="mt-1.5 text-ash">Registre e consulte problemas e solicitações.</p>
+        </div>
+        <button
+          onClick={() => setOpen(true)}
+          className="inline-flex items-center gap-2 rounded-full bg-soft px-5 py-2.5 font-semibold text-jet transition-transform hover:-translate-y-0.5"
+        >
+          <Plus className="h-4 w-4" /> Registrar ocorrência
+        </button>
       </header>
 
-      <div className="chips-row">
-        {filtros.map((x) => <button key={x} className={`fchip ${f === x ? "on" : ""}`} onClick={() => setF(x)}>{x}</button>)}
+      <div className="mb-5 flex flex-wrap gap-2">
+        {filtros.map((x) => (
+          <button
+            key={x}
+            onClick={() => setF(x)}
+            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+              f === x
+                ? "border-transparent bg-bold text-white"
+                : "border-white/15 text-ash hover:border-white/35 hover:text-soft"
+            }`}
+          >
+            {x}
+          </button>
+        ))}
       </div>
 
-      <div className="list">
+      <div className="flex flex-col gap-2.5">
         {filtradas.map((o) => (
-          <article key={o.id} className="item">
-            <div><strong>{o.tipo}</strong><small>{o.data} · {o.local}</small></div>
-            <span className={`badge ${slug(o.status)}`}>{o.status}</span>
+          <article
+            key={o.id}
+            className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-carbon px-5 py-4 transition-colors hover:border-white/25"
+          >
+            <div className="min-w-0">
+              <strong className="block truncate">{o.tipo}</strong>
+              <small className="text-ash">
+                {o.data} · {o.local}
+              </small>
+            </div>
+            <span className={badgeClass(o.status)}>{o.status}</span>
           </article>
         ))}
-        {filtradas.length === 0 && <p className="empty">Tudo certo por aqui ✨</p>}
+        {filtradas.length === 0 && (
+          <p className="py-12 text-center text-ash">Tudo certo por aqui.</p>
+        )}
       </div>
 
       {open && (
         <Modal title="Registrar ocorrência" onClose={() => setOpen(false)}>
-          <form onSubmit={criar} className="form">
-            <label>Tipo
-              <select value={form.tipo} onChange={(e) => setForm({ ...form, tipo: e.target.value })}>
-                {tiposOcorrencia.map((t) => <option key={t}>{t}</option>)}
+          <form onSubmit={criar} className="flex flex-col gap-4">
+            <label className="flex flex-col gap-1.5 text-sm text-ash">
+              Tipo
+              <select
+                value={form.tipo}
+                onChange={(e) => setForm({ ...form, tipo: e.target.value })}
+                className={fieldClass}
+              >
+                {tiposOcorrencia.map((t) => (
+                  <option key={t} className="bg-carbon">
+                    {t}
+                  </option>
+                ))}
               </select>
             </label>
-            <label>Disciplina ou setor
-              <input value={form.local} onChange={(e) => setForm({ ...form, local: e.target.value })} placeholder="Ex.: Projeto Integrador" />
+            <label className="flex flex-col gap-1.5 text-sm text-ash">
+              Disciplina ou setor
+              <input
+                value={form.local}
+                onChange={(e) => setForm({ ...form, local: e.target.value })}
+                placeholder="Ex.: Projeto Integrador"
+                className={fieldClass}
+              />
             </label>
-            <label>Descrição
-              <textarea rows={4} required value={form.desc} onChange={(e) => setForm({ ...form, desc: e.target.value })} />
+            <label className="flex flex-col gap-1.5 text-sm text-ash">
+              Descrição
+              <textarea
+                rows={4}
+                required
+                value={form.desc}
+                onChange={(e) => setForm({ ...form, desc: e.target.value })}
+                className={fieldClass}
+              />
             </label>
-            <button className="btn">Registrar</button>
+            <button className="mt-1 rounded-full bg-soft px-6 py-3 font-semibold text-jet transition-transform hover:-translate-y-0.5">
+              Registrar
+            </button>
           </form>
         </Modal>
       )}

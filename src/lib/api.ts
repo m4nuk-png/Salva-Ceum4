@@ -6,6 +6,9 @@ export const getToken = () =>
 export const setToken = (t: string) => localStorage.setItem("token", t);
 export const clearToken = () => localStorage.removeItem("token");
 
+// No modo mock o acesso fica liberado; caso contrário exige token salvo.
+export const isLogged = () => MOCK || !!getToken();
+
 // Respostas falsas para testar o front sem o backend
 async function mock(path: string, init: RequestInit): Promise<unknown> {
   await new Promise((resolve) => setTimeout(resolve, 800));
@@ -16,7 +19,8 @@ async function mock(path: string, init: RequestInit): Promise<unknown> {
   }
 
   if (path === "/user/me") {
-    return { name: "Aluno Teste", email: "aluno@teste.com" };
+    // Espelha o formato real do backend: { user: { nome, email, role } }.
+    return { user: { nome: "Aluno Teste", email: "aluno@teste.com", role: "ALUNO" } };
   }
 
   if (path === "/chat/message") {

@@ -1,0 +1,33 @@
+# dependências
+/node_modules
+/.pnp
+.pnp.*
+
+# build / cache do Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+
+# produção
+/dist
+
+# ambiente (segredos)
+.env*.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# sistema operacional
+.DS_Store
+*.pem
+
+# testes / cobertura
+/coverage
+
+# editores
+.vscode/*
+!.vscode/extensions.json
+.idea
