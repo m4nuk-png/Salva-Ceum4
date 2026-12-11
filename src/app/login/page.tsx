@@ -41,20 +41,22 @@ export default function Login() {
     (k: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
       setForm({ ...form, [k]: e.target.value });
 
+  // `text-base` (16px) é obrigatório nos campos: abaixo disso o Safari do
+  // iPhone dá zoom automático ao focar e desalinha o layout todo.
   const inputClass =
-    "rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-soft placeholder:text-ash/70 outline-none transition-colors focus:border-azure/70";
+    "w-full rounded-xl border border-white/12 bg-white/5 px-4 py-3 text-base text-soft placeholder:text-ash/70 outline-none transition-colors focus:border-azure/70";
 
   return (
-    <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-16">
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-115 w-115 -translate-x-1/2 blob opacity-50" />
+    <main className="relative flex flex-1 items-center justify-center overflow-hidden px-5 py-10 sm:py-16">
+      <div className="pointer-events-none absolute -top-32 left-1/2 h-80 w-80 -translate-x-1/2 blob opacity-50 sm:h-115 sm:w-115" />
 
       <div className="relative w-full max-w-md">
         <div className="mb-6 flex flex-col items-center text-center">
-          <Butterfly size={92} />
+          <Butterfly size={92} className="h-auto w-18 sm:w-23" />
           <span className="eyebrow mt-4 inline-flex items-center gap-2 text-azure">
             <GraduationCap className="h-3.5 w-3.5" /> Acesso do aluno
           </span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight">
+          <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
             {mode === "login" ? "Bem-vindo de volta" : "Crie sua conta"}
           </h1>
           <p className="mt-2 text-sm text-ash">
@@ -64,7 +66,7 @@ export default function Login() {
 
         <form
           onSubmit={submit}
-          className="flex flex-col gap-3.5 rounded-[26px] border border-white/10 bg-carbon p-7"
+          className="flex flex-col gap-3.5 rounded-[26px] border border-white/10 bg-carbon p-5 sm:p-7"
         >
           {mode === "register" && (
             <input
@@ -72,6 +74,8 @@ export default function Login() {
               value={form.nome}
               onChange={set("nome")}
               required
+              autoComplete="name"
+              autoCapitalize="words"
               className={inputClass}
             />
           )}
@@ -81,6 +85,11 @@ export default function Login() {
             value={form.email}
             onChange={set("email")}
             required
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             className={inputClass}
           />
           <input
@@ -90,6 +99,7 @@ export default function Login() {
             onChange={set("senha")}
             required
             minLength={6}
+            autoComplete={mode === "login" ? "current-password" : "new-password"}
             className={inputClass}
           />
 
@@ -97,7 +107,7 @@ export default function Login() {
 
           <button
             disabled={loading}
-            className="mt-1 rounded-full bg-soft px-6 py-3 font-semibold text-jet transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+            className="mt-1 rounded-full bg-soft px-6 py-3.5 font-semibold text-jet transition-transform hover:-translate-y-0.5 disabled:opacity-60"
           >
             {loading ? "Aguarde…" : mode === "login" ? "Entrar" : "Cadastrar"}
           </button>
@@ -105,18 +115,18 @@ export default function Login() {
           <button
             type="button"
             onClick={() => setMode(mode === "login" ? "register" : "login")}
-            className="text-sm text-ash transition-colors hover:text-soft"
+            className="py-2 text-sm text-ash transition-colors hover:text-soft"
           >
             {mode === "login" ? "Ainda não tem conta? Cadastre-se" : "Já tem conta? Entrar"}
           </button>
         </form>
 
         {/* Caminho alternativo: visitante */}
-        <div className="mt-5 rounded-2xl border border-white/10 bg-white/3 p-5 text-center">
+        <div className="mt-5 rounded-2xl border border-white/10 bg-white/3 p-5 pb-4 text-center">
           <p className="text-sm text-ash">Não é aluno da Universidade Ceuma?</p>
           <Link
             href="/chat"
-            className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-azure transition-colors hover:text-soft"
+            className="mt-1 inline-flex items-center gap-2 py-2 text-sm font-semibold text-azure transition-colors hover:text-soft"
           >
             Entrar como visitante
             <ArrowRight className="h-4 w-4" />

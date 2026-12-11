@@ -28,10 +28,23 @@ export default function ChatBot() {
   const [mood, setMood] = useState<Mood>("idle");
   const [logged, setLogged] = useState<boolean | null>(null);
   const [conversationId, setConversationId] = useState<string | undefined>();
-  const endRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setLogged(!!getToken()), []);
-  useEffect(() => endRef.current?.scrollIntoView({ behavior: "smooth" }), [msgs, typing]);
+
+  // Rolamos o PRÓPRIO contêiner de mensagens, não `scrollIntoView`: no celular
+  // o scrollIntoView arrasta todos os ancestrais roláveis e a página inteira
+  // dá um pulo, escondendo o cabeçalho do chat.
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    el.scrollTo({
+      top: el.scrollHeight,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
+    });
+  }, [msgs, typing]);
 
   const visitante = logged === false;
   const sugestoes = visitante ? sugestoesVisitante : sugestoesAluno;
@@ -78,13 +91,13 @@ export default function ChatBot() {
       <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[80%] -translate-x-1/2 blob opacity-30" />
 
       {/* Cabeçalho */}
-      <div className="relative z-10 flex items-center gap-3 border-b border-white/10 px-5 py-3">
-        <Butterfly mood={mood} size={44} />
-        <div className="flex-1">
+      <div className="relative z-10 flex items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+        <Butterfly mood={mood} size={44} className="shrink-0" />
+        <div className="min-w-0 flex-1">
           <strong className="block text-sm">Ceuminha</strong>
           <span className="flex items-center gap-1.5 text-xs text-ash">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            assistente virtual da Universidade Ceuma
+            <span className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
+            <span className="truncate">assistente virtual da Universidade Ceuma</span>
           </span>
         </div>
         {logged !== null && (
@@ -109,7 +122,10 @@ export default function ChatBot() {
       </div>
 
       {/* Mensagens */}
-      <div className="scrollbar-slim relative z-10 flex flex-1 flex-col gap-3 overflow-y-auto p-5">
+      <div
+        ref={listRef}
+        className="scrollbar-slim relative z-10 flex flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-4 sm:p-5"
+      >
         {visitante && (
           <div className="rounded-2xl border border-white/10 bg-white/4 px-4 py-3 text-sm text-ash">
             Você está no <strong className="text-azure">modo visitante</strong> — a
@@ -126,7 +142,7 @@ export default function ChatBot() {
             <div className="relative mx-auto mb-4 w-fit">
               <div className="pointer-events-none absolute inset-0 -m-10 blob opacity-50" />
               <div className="relative">
-                <Butterfly mood={mood} size={120} />
+                <Butterfly mood={mood} size={120} className="h-auto w-24 sm:w-30" />
               </div>
             </div>
             <h2 className="text-xl font-bold">Oi! Sou a Ceuminha</h2>
@@ -136,7 +152,7 @@ export default function ChatBot() {
                 <button
                   key={s}
                   onClick={() => send(s)}
-                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-soft/90 transition-colors hover:border-azure/60 hover:bg-bold/20"
+                  className="rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-soft/90 transition-colors hover:border-azure/60 hover:bg-bold/20 active:bg-bold/30"
                 >
                   {s}
                 </button>
@@ -149,14 +165,14 @@ export default function ChatBot() {
           m.role === "user" ? (
             <div
               key={i}
-              className="animate-pop ml-auto w-fit max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-br-md bg-bold px-4 py-2.5 text-white"
+              className="animate-pop ml-auto w-fit max-w-[85%] break-words whitespace-pre-wrap rounded-2xl rounded-br-md bg-bold px-4 py-2.5 text-white sm:max-w-[80%]"
             >
               {m.text}
             </div>
           ) : (
             <div
               key={i}
-              className="animate-pop w-fit max-w-[80%] whitespace-pre-wrap rounded-2xl rounded-bl-md border border-white/10 bg-white/6 px-4 py-2.5 text-soft/90"
+              className="animate-pop w-fit max-w-[85%] break-words whitespace-pre-wrap rounded-2xl rounded-bl-md border border-white/10 bg-white/6 px-4 py-2.5 text-soft/90 sm:max-w-[80%]"
             >
               {m.text}
             </div>
@@ -170,7 +186,6 @@ export default function ChatBot() {
             <i className="typing-dot h-1.5 w-1.5 rounded-full bg-azure [animation-delay:0.3s]" />
           </div>
         )}
-        <div ref={endRef} />
       </div>
 
       {/* Campo de envio */}
@@ -179,14 +194,20 @@ export default function ChatBot() {
           e.preventDefault();
           send(input);
         }}
-        className="relative z-10 flex items-center gap-2.5 border-t border-white/10 p-3.5"
+        className="relative z-10 flex items-center gap-2 border-t border-white/10 p-3 sm:gap-2.5 sm:p-3.5"
       >
+        {/* `text-base` (16px) é obrigatório: abaixo disso o Safari do iPhone dá
+            zoom automático ao focar o campo e desalinha todo o layout.
+            `enterKeyHint` troca o "Enter" do teclado virtual por "Enviar". */}
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Faça uma pergunta…"
           aria-label="Mensagem"
-          className="flex-1 rounded-full border border-white/12 bg-white/5 px-5 py-3 text-soft placeholder:text-ash/70 outline-none transition-colors focus:border-azure/70"
+          enterKeyHint="send"
+          autoComplete="off"
+          autoCapitalize="sentences"
+          className="min-w-0 flex-1 rounded-full border border-white/12 bg-white/5 px-4 py-3 text-base text-soft placeholder:text-ash/70 outline-none transition-colors focus:border-azure/70 sm:px-5"
         />
         <button
           type="submit"

@@ -22,10 +22,21 @@
   }
   html {
     -webkit-text-size-adjust: 100%;
+    /* Evita que o toque pinte um retângulo cinza sobre links/botões no Android. */
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply bg-jet text-soft font-sans antialiased;
+    /* 100vh no celular conta a barra de endereço mesmo quando ela está
+       recolhida, o que gera um "pulo" e barra de rolagem fantasma.
+       `dvh` acompanha a altura realmente visível. A linha em vh fica como
+       reserva para navegadores antigos. */
     min-height: 100vh;
+    min-height: 100dvh;
+    /* Rede de segurança contra rolagem horizontal: `clip` não cria um
+       contêiner de rolagem, então o header `sticky` continua funcionando
+       (ao contrário de `overflow-x: hidden`). */
+    overflow-x: clip;
   }
   ::selection {
     background: var(--color-bold);
@@ -82,6 +93,15 @@
   }
 }
 
+/* Sem backdrop-filter (Firefox Android antigo, WebView, modo economia de
+   bateria) o vidro ficaria quase transparente e os ícones do dock sumiriam
+   sobre o conteúdo. Nesses casos caímos para um fundo sólido escuro. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(18, 18, 21, 0.94);
+  }
+}
+
 /* Blob de gradiente azul — o elemento visual central da identidade */
 .blob {
   background: radial-gradient(
@@ -92,6 +112,78 @@
     transparent 75%
   );
   filter: blur(36px);
+}
+
+/* ===================================================================
+   AJUSTES DE MOBILE
+   =================================================================== */
+
+/* Blur é caro de rasterizar na GPU do celular. Em telas pequenas usamos
+   raios menores: visualmente idêntico, sem travar a rolagem. */
+@media (max-width: 48rem) {
+  .blob {
+    filter: blur(26px);
+  }
+  .glass {
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+  }
+}
+
+/* Folga inferior do dock = respiro de 0.75rem + a área segura do aparelho
+   (indicador de home do iPhone, barra de gestos do Android). O env() vale 0
+   onde não existe recorte, então no Android comum nada muda.
+   Precisa somar os dois no mesmo `padding-bottom`: esta regra está fora das
+   @layer do Tailwind e, por isso, sobrescreveria um `pb-3` do utilitário. */
+.dock-safe {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+/* Altura do dock mobile, medida a partir do próprio layout:
+   item (3rem) + padding da pílula (0.75rem) + folga externa (0.75rem). */
+:root {
+  --dock-h: 4.5rem;
+}
+
+/* Espaço reservado no fim do conteúdo do painel para o dock flutuante não
+   cobrir o último cartão. */
+.pb-dock {
+  padding-bottom: calc(var(--dock-h) + 1rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 48rem) {
+  .pb-dock {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Altura útil de uma tela cheia DENTRO do painel (ex.: a Ceuminha), já
+   descontando os paddings do AppShell e o dock.
+   Mobile: 1.25rem (topo) + dock + 1rem + área segura.
+   Desktop: 2.5rem em cima e embaixo. */
+.h-app-content {
+  height: calc(100vh - 1.25rem - var(--dock-h) - 1rem);
+  height: calc(100dvh - 1.25rem - var(--dock-h) - 1rem - env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 48rem) {
+  .h-app-content {
+    height: calc(100vh - 5rem);
+    height: calc(100dvh - 5rem);
+  }
+}
+
+/* Altura útil do chat público (/chat): tela menos o header fixo e o padding
+   vertical do main. Sem `min-height` de propósito — numa tela baixa é melhor
+   o chat encolher do que empurrar o campo de envio para fora da área visível. */
+.h-chat-page {
+  height: calc(100vh - 3.75rem - 2rem);
+  height: calc(100dvh - 3.75rem - 2rem);
+}
+@media (min-width: 40rem) {
+  .h-chat-page {
+    height: calc(100vh - 3.75rem - 3rem);
+    height: calc(100dvh - 3.75rem - 3rem);
+    min-height: 30rem;
+  }
 }
 
 /* Entrada suave de bolhas de chat e modais */
@@ -122,4 +214,14 @@
 }
 .typing-dot {
   animation: typing-bounce 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .typing-dot {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

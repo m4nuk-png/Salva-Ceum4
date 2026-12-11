@@ -35,20 +35,22 @@ export default function Ocorrencias() {
     setForm({ tipo: tiposOcorrencia[0], local: "", desc: "" });
   }
 
+  // `text-base` (16px) é obrigatório: abaixo disso o Safari do iPhone dá zoom
+  // automático ao focar o campo e desalinha o layout.
   const fieldClass =
-    "rounded-xl border border-white/12 bg-white/5 px-3.5 py-2.5 text-soft placeholder:text-ash/70 outline-none transition-colors focus:border-azure/70";
+    "w-full rounded-xl border border-white/12 bg-white/5 px-3.5 py-3 text-base text-soft placeholder:text-ash/70 outline-none transition-colors focus:border-azure/70";
 
   return (
     <div className="mx-auto max-w-4xl">
-      <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-7">
         <div>
           <span className="eyebrow text-azure">Registros</span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight">Ocorrências</h1>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Ocorrências</h1>
           <p className="mt-1.5 text-ash">Registre e consulte problemas e solicitações.</p>
         </div>
         <button
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-soft px-5 py-2.5 font-semibold text-jet transition-transform hover:-translate-y-0.5"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-soft px-5 py-3 font-semibold text-jet transition-transform hover:-translate-y-0.5 sm:w-auto sm:py-2.5"
         >
           <Plus className="h-4 w-4" /> Registrar ocorrência
         </button>
@@ -59,7 +61,7 @@ export default function Ocorrencias() {
           <button
             key={x}
             onClick={() => setF(x)}
-            className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${
+            className={`rounded-full border px-4 py-2 text-sm transition-colors ${
               f === x
                 ? "border-transparent bg-bold text-white"
                 : "border-white/15 text-ash hover:border-white/35 hover:text-soft"
@@ -74,10 +76,10 @@ export default function Ocorrencias() {
         {filtradas.map((o) => (
           <article
             key={o.id}
-            className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-carbon px-5 py-4 transition-colors hover:border-white/25"
+            className="flex flex-col items-start gap-2 rounded-2xl border border-white/10 bg-carbon px-4 py-3.5 transition-colors hover:border-white/25 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-5 sm:py-4"
           >
-            <div className="min-w-0">
-              <strong className="block truncate">{o.tipo}</strong>
+            <div className="w-full min-w-0">
+              <strong className="block text-sm sm:truncate sm:text-base">{o.tipo}</strong>
               <small className="text-ash">
                 {o.data} · {o.local}
               </small>
@@ -126,7 +128,7 @@ export default function Ocorrencias() {
                 className={fieldClass}
               />
             </label>
-            <button className="mt-1 rounded-full bg-soft px-6 py-3 font-semibold text-jet transition-transform hover:-translate-y-0.5">
+            <button className="mt-1 rounded-full bg-soft px-6 py-3.5 font-semibold text-jet transition-transform hover:-translate-y-0.5">
               Registrar
             </button>
           </form>

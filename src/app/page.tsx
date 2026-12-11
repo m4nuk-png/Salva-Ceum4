@@ -80,15 +80,15 @@ export default function Home() {
       {/* ===================== HERO ===================== */}
       <section className="relative overflow-hidden border-b border-white/10">
         {/* blobs de fundo */}
-        <div className="pointer-events-none absolute -top-40 right-[-10%] h-130 w-130 blob opacity-70" />
-        <div className="pointer-events-none absolute -bottom-55 left-[-12%] h-105 w-105 blob opacity-40" />
+        <div className="pointer-events-none absolute -top-40 right-[-10%] h-75 w-75 blob opacity-70 sm:h-130 sm:w-130" />
+        <div className="pointer-events-none absolute -bottom-55 left-[-12%] h-60 w-60 blob opacity-40 sm:h-105 sm:w-105" />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 py-24 md:grid-cols-[1.1fr_0.9fr] md:py-32">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-6 sm:py-20 md:grid-cols-[1.1fr_0.9fr] md:gap-14 md:py-32">
           <div>
             <span className="eyebrow text-azure">
               Atendimento acadêmico digital · Universidade Ceuma
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+            <h1 className="mt-5 text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl sm:leading-[1.05] lg:text-6xl">
               Resolva sem fila.
               <br />
               Fale com a <em className="not-italic text-azure">Ceuminha</em>.
@@ -97,10 +97,10 @@ export default function Home() {
               Tire dúvidas, consulte requerimentos e registre ocorrências em um
               ambiente simples e seguro — a qualquer hora, de onde estiver.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3 md:mt-9">
               <Link
                 href="#acessos"
-                className="inline-flex items-center gap-2 rounded-full bg-soft px-7 py-3.5 font-semibold text-jet transition-transform hover:-translate-y-0.5"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-soft px-7 py-3.5 font-semibold text-jet transition-transform hover:-translate-y-0.5 sm:w-auto"
               >
                 Escolher acesso
                 <ArrowRight className="h-4 w-4" />
@@ -110,18 +110,18 @@ export default function Home() {
 
           {/* Ceuminha em destaque */}
           <div className="relative flex items-center justify-center">
-            <div className="pointer-events-none absolute h-72 w-72 blob opacity-80" />
+            <div className="pointer-events-none absolute h-52 w-52 blob opacity-80 sm:h-72 sm:w-72" />
             <div className="relative">
-              <Butterfly size={260} />
+              <Butterfly size={260} className="h-auto w-44 sm:w-56 md:w-65" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ===================== COMO FUNCIONA ===================== */}
-      <section className="relative mx-auto w-full max-w-6xl border-b border-white/10 px-6 py-20">
+      <section className="relative mx-auto w-full max-w-6xl border-b border-white/10 px-5 py-14 sm:px-6 sm:py-20">
         <span className="eyebrow text-azure">Como funciona</span>
-        <h2 className="mt-4 max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="mt-4 max-w-xl text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
           Um único lugar para resolver tudo
         </h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-ash">
@@ -131,13 +131,13 @@ export default function Home() {
           Ceuminha guiando você em cada etapa.
         </p>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-3">
+        <div className="mt-9 grid gap-4 sm:mt-12 sm:grid-cols-3 sm:gap-5">
           {passos.map((p, i) => {
             const Icon = p.icon;
             return (
               <div
                 key={p.title}
-                className="relative rounded-2xl border border-white/10 bg-carbon p-6"
+                className="relative rounded-2xl border border-white/10 bg-carbon p-5 sm:p-6"
               >
                 <span className="eyebrow text-ash">0{i + 1}</span>
                 <div className="mt-3 flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5">
@@ -152,9 +152,9 @@ export default function Home() {
       </section>
 
       {/* ===================== ACESSOS ===================== */}
-      <section id="acessos" className="relative mx-auto w-full max-w-6xl scroll-mt-20 px-6 py-24">
+      <section id="acessos" className="relative mx-auto w-full max-w-6xl scroll-mt-20 px-5 py-14 sm:px-6 sm:py-24">
         <span className="eyebrow text-azure">Como você quer entrar</span>
-        <h2 className="mt-4 max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="mt-4 max-w-xl text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
           Dois modos de acesso
         </h2>
         <p className="mt-3 max-w-lg text-ash">
@@ -162,14 +162,14 @@ export default function Home() {
           conhecendo a Universidade Ceuma.
         </p>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        <div className="mt-9 grid gap-5 sm:mt-12 md:grid-cols-2 md:gap-6">
           {acessos.map((a) => {
             const Icon = a.icon;
             return (
               <Link
                 key={a.key}
                 href={a.href}
-                className={`group relative flex min-h-85 flex-col overflow-hidden rounded-[28px] border border-white/10 bg-carbon p-8 transition-colors ${a.ring}`}
+                className={`group relative flex flex-col overflow-hidden rounded-[28px] border border-white/10 bg-carbon p-6 transition-colors sm:min-h-85 sm:p-8 ${a.ring}`}
               >
                 {/* glow inferior, como nas referências */}
                 <div
@@ -194,7 +194,7 @@ export default function Home() {
                     ))}
                   </ul>
 
-                  <span className="mt-auto inline-flex items-center gap-2 pt-8 font-semibold">
+                  <span className="mt-auto inline-flex items-center gap-2 pt-7 font-semibold sm:pt-8">
                     {a.cta}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -206,19 +206,19 @@ export default function Home() {
       </section>
 
       {/* ===================== SERVIÇOS ===================== */}
-      <section className="mx-auto w-full max-w-6xl px-6 pb-24">
+      <section className="mx-auto w-full max-w-6xl px-5 pb-16 sm:px-6 sm:pb-24">
         <span className="eyebrow text-azure">O que você encontra</span>
-        <h2 className="mt-4 text-3xl font-bold tracking-tight">
+        <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
           Tudo em um ambiente centralizado
         </h2>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {services.map((s) => {
             const Icon = s.icon;
             return (
               <article
                 key={s.title}
-                className="rounded-2xl border border-white/10 bg-carbon p-6 transition-colors hover:border-white/25"
+                className="rounded-2xl border border-white/10 bg-carbon p-5 transition-colors hover:border-white/25 sm:p-6"
               >
                 <Icon className="h-5 w-5 text-azure" />
                 <h3 className="mt-4 font-semibold">{s.title}</h3>

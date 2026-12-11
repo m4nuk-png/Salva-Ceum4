@@ -27,20 +27,22 @@ export default function Requerimentos() {
     setObs("");
   }
 
+  // `text-base` (16px) é obrigatório: abaixo disso o Safari do iPhone dá zoom
+  // automático ao focar o campo e desalinha o layout.
   const fieldClass =
-    "rounded-xl border border-white/12 bg-white/5 px-3.5 py-2.5 text-soft placeholder:text-ash/70 outline-none transition-colors focus:border-azure/70";
+    "w-full rounded-xl border border-white/12 bg-white/5 px-3.5 py-3 text-base text-soft placeholder:text-ash/70 outline-none transition-colors focus:border-azure/70";
 
   return (
     <div className="mx-auto max-w-4xl">
-      <header className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-7">
         <div>
           <span className="eyebrow text-azure">Solicitações</span>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight">Requerimentos</h1>
+          <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Requerimentos</h1>
           <p className="mt-1.5 text-ash">Solicite e acompanhe pelo número de protocolo.</p>
         </div>
         <button
           onClick={() => setTipo(tiposRequerimento[0].nome)}
-          className="inline-flex items-center gap-2 rounded-full bg-soft px-5 py-2.5 font-semibold text-jet transition-transform hover:-translate-y-0.5"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-soft px-5 py-3 font-semibold text-jet transition-transform hover:-translate-y-0.5 sm:w-auto sm:py-2.5"
         >
           <Plus className="h-4 w-4" /> Novo requerimento
         </button>
@@ -52,7 +54,7 @@ export default function Requerimentos() {
           <button
             key={t.nome}
             onClick={() => setTipo(t.nome)}
-            className="rounded-2xl border border-white/10 bg-carbon p-4 text-left transition-colors hover:border-azure/50"
+            className="rounded-2xl border border-white/10 bg-carbon p-4 text-left transition-colors hover:border-azure/50 active:border-azure/70"
           >
             <strong className="block text-sm">{t.nome}</strong>
             <small className="text-ash">{t.desc}</small>
@@ -65,11 +67,11 @@ export default function Requerimentos() {
         {lista.map((r) => (
           <article
             key={r.protocolo}
-            className="rounded-2xl border border-white/10 bg-carbon p-5 transition-colors hover:border-white/25"
+            className="rounded-2xl border border-white/10 bg-carbon p-4 transition-colors hover:border-white/25 sm:p-5"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <strong className="block">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <div className="min-w-0">
+                <strong className="block text-sm break-words sm:text-base">
                   Protocolo {r.protocolo} · {r.tipo}
                 </strong>
                 <small className="text-ash">Aberto em {r.abertoEm}</small>
@@ -113,7 +115,7 @@ export default function Requerimentos() {
                 className={fieldClass}
               />
             </label>
-            <button className="mt-1 rounded-full bg-soft px-6 py-3 font-semibold text-jet transition-transform hover:-translate-y-0.5">
+            <button className="mt-1 rounded-full bg-soft px-6 py-3.5 font-semibold text-jet transition-transform hover:-translate-y-0.5">
               Enviar requerimento
             </button>
           </form>
